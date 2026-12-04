@@ -18,7 +18,7 @@ const translations = {
     "education.sber": "СБЕР Университет",
     "education.sber.degree": "Основы архитектуры программного обеспечения",
     "projects.title": "Мои pet-проекты",
-    "projects.zero": "MMORPG для Windows, Linux и macOS. Сервер — Python 3.15 без GIL (free-threaded, карты работают в своих потоках), asyncio и WebSocket, бинарный протокол на " +
+    "projects.zero": "MMORPG для Linux, Windows и macOS. Сервер — Python 3.15 без GIL (free-threaded, карты работают в своих потоках), asyncio и WebSocket, бинарный протокол на " +
       "msgpack, PostgreSQL. Клиент на Godot 4 (GDScript), игровые данные и диалоги NPC — на Lua. Сайт на FastAPI " +
       "с форумом Discourse, приложение-компаньон для Android (Godot). Свой патчер клиента, сборка и выкладка через " +
       "GitLab CI и Docker, обновление сервера без остановки игры.",
@@ -46,7 +46,7 @@ const translations = {
     "education.sber": "Sber University",
     "education.sber.degree": "Fundamentals of software architecture",
     "projects.title": "My pet projects",
-    "projects.zero": "An MMORPG for Windows, Linux and macOS. Server: free-threaded Python 3.15 without the GIL (maps run in their own threads), asyncio and WebSocket, a binary " +
+    "projects.zero": "An MMORPG for Linux, Windows and macOS. Server: free-threaded Python 3.15 without the GIL (maps run in their own threads), asyncio and WebSocket, a binary " +
       "msgpack protocol, PostgreSQL. Client: Godot 4 (GDScript); game data and NPC dialogs are in Lua. A FastAPI " +
       "website with a Discourse forum and an Android companion app (Godot). Its own client patcher, builds and releases " +
       "through GitLab CI and Docker, server updates without stopping the game.",
