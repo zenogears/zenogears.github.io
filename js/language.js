@@ -1,107 +1,85 @@
-// Script for change language
+// Переключение языка: текст каждого элемента с data-i18n="ключ" берётся из словаря выбранного языка.
 
-const engJson = {
-  "about": {
-    "section": "About",
-    "myname": "Zen aka Chibiko",
-    "location": "Moscow, Russia",
-    "about": "Piupiu",
-    "focus": "O_o",
+const translations = {
+  rus: {
+    "nav.about": "Обо мне",
+    "nav.skills": "Навыки",
+    "nav.education": "Образование",
+    "nav.projects": "Проекты",
+    "about.location": "Москва, Россия",
+    "about.text": "Руковожу командой разработки. Пишу на Python. В повседневной жизни использую Linux. " +
+      "В свободное время делаю игры на Godot, сейчас — свою MMORPG <a href='https://zeroro.ru/'>ZeRO</a>.",
+    "about.focus": "Использую в задачах: Python, PostgreSQL/MySQL, Kafka, Docker, Nginx, Godot, GDScript, Lua",
+    "skills.title": "Навыки",
+    "skills.tools": "Используемые технологии",
+    "education.title": "Образование",
+    "education.mti": "МТИ",
+    "education.mti.degree": "Прикладная информатика. Вычислительные машины, комплексы, системы и сети",
+    "education.sber": "СБЕР Университет",
+    "education.sber.degree": "Основы архитектуры программного обеспечения",
+    "projects.title": "Мои pet-проекты",
+    "projects.zero": "MMORPG для Windows, Linux и macOS. Сервер — Python 3.15 без GIL (free-threaded, карты работают в своих потоках), asyncio и WebSocket, бинарный протокол на " +
+      "msgpack, PostgreSQL. Клиент на Godot 4 (GDScript), игровые данные и диалоги NPC — на Lua. Сайт на FastAPI " +
+      "с форумом Discourse, приложение-компаньон для Android (Godot). Свой патчер клиента, сборка и выкладка через " +
+      "GitLab CI и Docker, обновление сервера без остановки игры.",
+    "projects.dnd": "Планировщик режима «Не беспокоить» для PureOS — телефона Librem 5. Python + GTK4. " +
+      "Собирается в flatpak-приложение.",
+    "projects.smarthome": "Умный дом — веб-приложение для Raspberry Pi: управление выводами GPIO. " +
+      "Python + Flask + SQLAlchemy.",
+    "projects.charcreator": "Приложение для генерации спрайтов персонажей. Godot, GDScript.",
+    "projects.poweriso": "GUI для PowerISO: конвертирует образы из одного формата в другой. Bash + zenity.",
   },
-  "skills": {
-    "section": "Skills",
-    0: "Programming Languages & Tools",
-  },
-  "education": {
-    "section": "Education",
-    0: "MTI",
-  },
-  "projects": {
-    "section": "Projects",
-    "decription": [
-      "",
-      "Do not Disturb application for Librem 5. Python + GTK4. Compile into flatpak app.",
-	  "Smart Home application for Rasberry PI. Python + aiohttp.",
-	  "Application to generate character's sprites. GDScript.",
-	  "GUI for PowerISO. Converts image from one types to another. BASH + zenity.",
-	  ],
+  eng: {
+    "nav.about": "About",
+    "nav.skills": "Skills",
+    "nav.education": "Education",
+    "nav.projects": "Projects",
+    "about.location": "Moscow, Russia",
+    "about.text": "I lead a development team and write Python. Linux is my everyday OS. " +
+      "In my spare time I make games with Godot; right now it is my own MMORPG, <a href='https://zeroro.ru/'>ZeRO</a>.",
+    "about.focus": "Day-to-day tools: Python, PostgreSQL/MySQL, Kafka, Docker, Nginx, Godot, GDScript, Lua",
+    "skills.title": "Skills",
+    "skills.tools": "Programming languages & tools",
+    "education.title": "Education",
+    "education.mti": "MTI",
+    "education.mti.degree": "Applied informatics. Computers, computer systems and networks",
+    "education.sber": "Sber University",
+    "education.sber.degree": "Fundamentals of software architecture",
+    "projects.title": "My pet projects",
+    "projects.zero": "An MMORPG for Windows, Linux and macOS. Server: free-threaded Python 3.15 without the GIL (maps run in their own threads), asyncio and WebSocket, a binary " +
+      "msgpack protocol, PostgreSQL. Client: Godot 4 (GDScript); game data and NPC dialogs are in Lua. A FastAPI " +
+      "website with a Discourse forum and an Android companion app (Godot). Its own client patcher, builds and releases " +
+      "through GitLab CI and Docker, server updates without stopping the game.",
+    "projects.dnd": "Do Not Disturb scheduler for PureOS on the Librem 5 phone. Python + GTK4, packaged as a flatpak.",
+    "projects.smarthome": "Smart home web app for Raspberry Pi that controls GPIO pins. Python + Flask + SQLAlchemy.",
+    "projects.charcreator": "Character sprite generator. Godot, GDScript.",
+    "projects.poweriso": "GUI for PowerISO that converts disk images between formats. Bash + zenity.",
   },
 };
 
-const rusJson = {
-  "about": {
-    "section": "Обо мне",
-    "myname": "Zen aka Chibiko",
-    "location": "Москва, Россия",
-    "about": "Руковожу командой разработки. Пишу на Python. В повседневной жизни использую Linux. В свободное время создаю небольшие проекты на Godot.",
-    "focus": "Использую в задачах: Python, PostgreSQL/MySQL, Docker, Nginx, Godot, GDScript",
-  },
-  "skills": {
-    "section": "Навыки",
-    0: "Используемые технологии",
-  },
-  "education": {
-    "section": "Образование",
-    0: "МТИ",
-  },
-  "projects": {
-    "section": "Проекты",
-    "decription": [
-      "Планировщик режима \"Не беспокоить\" для Librem 5. Python + GTK4. Собирается в flatpak приложение.",
-	  "Умный дом - приложение для Rasberry PI. Python + aiohttp.",
-	  "Приложения для генерации спрайтов персонажей. GDScript.",
-	  "GUI для приложения PowerISO. Позволяет конвертировать образы из одного формата в другой. BASH + zenity.",
-	  ],
-  },
-};
+function changeLang(lang) {
+  const dict = translations[lang] || translations.rus;
+  document.documentElement.lang = lang === "eng" ? "en" : "ru";
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const text = dict[el.dataset.i18n];
+    if (text !== undefined) {
+      el.innerHTML = text; // тексты из словаря выше, в них бывают ссылки
+    }
+  });
+  try {
+    localStorage.setItem("lang", lang);
+  } catch (e) {
+    // Без localStorage язык просто не запоминается.
+  }
+}
 
-document.querySelector('#eng').onclick = function() {changeLang('eng')};
-document.querySelector('#rus').onclick = function() {changeLang('rus')};
+document.querySelector("#eng").addEventListener("click", () => changeLang("eng"));
+document.querySelector("#rus").addEventListener("click", () => changeLang("rus"));
 
-function loadLang(lang) {
-  document.getElementById('myname0').innerHTML = lang.about.myname.toString();
-  document.getElementById('myname1').innerHTML = lang.about.myname.toString();
-  // About section
-  document.getElementById('ab').innerHTML = lang.about.section.toString();
-  document.getElementById('location').innerHTML = lang.about.location.toString();
-  document.getElementById('moreabout').innerHTML = lang.about.about.toString();
-  document.getElementById('focus').innerHTML = lang.about.focus.toString();
-  // Skills section
-  document.getElementById('sk').innerHTML = lang.skills.section.toString();
-  document.getElementById('moreskills').innerHTML = lang.skills.section.toString();
-  document.getElementById('tools').innerHTML = lang.skills[0].toString();
-  // Education section
-  document.getElementById('ed').innerHTML = lang.education.section.toString();
-  document.getElementById('moreeducation').innerHTML = lang.education.section.toString();
-  document.getElementById('ed0').innerHTML = lang.education[0].toString();
-  document.getElementById('ed1').innerHTML = lang.education[1].toString();
-  document.getElementById('ed2').innerHTML = lang.education[2].toString();
-  document.getElementById('ed3').innerHTML = lang.education[3].toString();
-  // Projects section
-  document.getElementById('pr').innerHTML = lang.projects.section.toString();
-  document.getElementById('moreprojects').innerHTML = lang.projects.section.toString();
-  document.getElementById('desc0').innerHTML = lang.projects.decription[0].toString();
-  document.getElementById('desc1').innerHTML = lang.projects.decription[1].toString();
-  document.getElementById('desc2').innerHTML = lang.projects.decription[2].toString();
-  document.getElementById('desc3').innerHTML = lang.projects.decription[3].toString();
-  document.getElementById('desc4').innerHTML = lang.projects.decription[4].toString();
-  document.getElementById('desc5').innerHTML = lang.projects.decription[5].toString();
-  document.getElementById('desc6').innerHTML = lang.projects.decription[6].toString();
-  document.getElementById('desc7').innerHTML = lang.projects.decription[7].toString();
-};
-
-function changeLang(current_lang) {
-  switch(current_lang) {
-    case 'eng':
-      loadLang(engJson);
-      break
-    case 'rus':
-      loadLang(rusJson);
-      break
-    default:
-      loadLang(rusJson);
-      break
-  };
-};
-
-changeLang()
+let savedLang = "rus";
+try {
+  savedLang = localStorage.getItem("lang") || "rus";
+} catch (e) {
+  // Без localStorage — русский по умолчанию.
+}
+changeLang(savedLang);

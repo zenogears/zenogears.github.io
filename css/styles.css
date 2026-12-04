@@ -11407,6 +11407,12 @@ p.lead {
   font-size: 3rem;
 }
 
+/* Цветные значки, которых нет в шрифте devicon (Linux), — SVG в размер шрифтовых */
+.dev-icons img {
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
 section.resume-section {
   display: flex;
   align-items: center;

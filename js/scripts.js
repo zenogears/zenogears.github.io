@@ -7,9 +7,10 @@
 // Scripts
 // 
 
-let tg = window.Telegram.WebApp;
-
-tg.expand();
+// Внутри Telegram страница открывается как Web App: разворачиваем её на весь экран.
+if (window.Telegram && window.Telegram.WebApp) {
+    window.Telegram.WebApp.expand();
+}
 
 window.addEventListener('DOMContentLoaded', event => {
 
